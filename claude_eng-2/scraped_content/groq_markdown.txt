@@ -1,0 +1,25 @@
+# Fast, secure, reliable infrastructure for production AI
+
+Groq is the inference cloud built for speed, security, and reliability. We invented the LPU, and are expanding with the latest NVIDIA Groq 3 LPX and Vera Rubin systems.
+
+[Start building](https://console.groq.com/home?utm_source=website&utm_medium=outbound_link&utm_campaign=dev_console_click) [Talk to sales](https://groq.com/contact)
+
+- ## Fast
+
+
+  Built by the company that invented the LPU.
+
+- ## Secure
+
+
+  Designed for security from the ground up and SOC 2 Type II compliant.
+
+- ## Reliable
+
+
+  About 54 MW live across 13 data centers. Capacity you can count on and scale with.
+
+- ## Flexible
+
+
+  Consume how you want, from bare metal to model-as-a-service. From short to long term offtake.

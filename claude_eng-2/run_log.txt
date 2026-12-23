@@ -1,0 +1,78 @@
+2026-12-15 19:38:50,181 - INFO - ✓ Server 'llm_inference' initialized
+2026-12-15 19:38:53,309 - INFO - ✓ Server 'sqlite' initialized
+Secure MCP Filesystem Server running on stdio
+2026-12-15 19:38:56,244 - INFO - ✓ Server 'filesystem' initialized
+2026-12-15 19:38:56,247 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+Client does not support MCP Roots, using allowed directories set from server args: [ '/voc/work/claude_eng-2' ]
+2026-12-15 19:38:56,262 - INFO - Executing write_query...
+2026-12-15 19:38:56,306 - INFO - ✓ Data extraction tables initialized
+
+Connected to 3 server(s)
+Available tools: ['scrape_websites', 'extract_scraped_info', 'read_query', 'write_query', 'create_table', 'list_tables', 'describe_table', 'append_insight', 'read_file', 'read_text_file', 'read_media_file', 'read_multiple_files', 'write_file', 'edit_file', 'create_directory', 'list_directory', 'list_directory_with_sizes', 'directory_tree', 'move_file', 'search_files', 'get_file_info', 'list_allowed_directories']
+Data extraction enabled
+
+MCP Chatbot with Data Extraction Started!
+Type your queries, 'show data' to view stored data, or 'quit' to exit.
+
+Query: 2026-12-15 19:38:57,368 - INFO - HTTP Request: POST https://claude.vocareum.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-15 19:38:57,392 - INFO - Executing scrape_websites...
+2026-12-15 19:38:57,394 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-12-15 19:38:57,411 - __main__ - INFO - Scraping cloudrift: https://www.cloudrift.ai/inference
+2026-12-15 19:38:57,863 - __main__ - INFO - Scraping deepinfra: https://deepinfra.com/pricing
+2026-12-15 19:38:58,607 - __main__ - INFO - Scraping fireworks: https://fireworks.ai/pricing#serverless-pricing
+2026-12-15 19:38:59,319 - __main__ - INFO - Scraping groq: https://groq.com/pricing
+2026-12-15 19:38:59,684 - __main__ - INFO - Scraped 4 of 4 websites successfully: ['cloudrift', 'deepinfra', 'fireworks', 'groq']
+2026-12-15 19:39:00,884 - INFO - HTTP Request: POST https://claude.vocareum.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-15 19:39:02,858 - INFO - HTTP Request: POST https://claude.vocareum.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-15 19:39:02,859 - INFO - Stored 0 pricing plans
+I scraped all four sites successfully: cloudrift, deepinfra, fireworks, and groq. The scrape returned only the provider names, so I haven't reviewed the page content yet.
+
+I can pull out the details for any of them next, such as model names, per-token prices, or free-tier limits. Tell me which provider and which fields you want.
+
+
+
+Query: 2026-12-15 19:39:04,287 - INFO - HTTP Request: POST https://claude.vocareum.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-15 19:39:04,289 - INFO - Executing extract_scraped_info...
+2026-12-15 19:39:04,290 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-12-15 19:39:04,290 - __main__ - INFO - Extracting information for identifier: cloudrift
+2026-12-15 19:39:04,295 - __main__ - INFO - Files in scraped_content: ['deepinfra_html.txt', 'fireworks_markdown.txt', 'cloudrift_markdown.txt', 'scraped_metadata.json', 'deepinfra_markdown.txt', 'fireworks_html.txt', 'cloudrift_html.txt', 'groq_markdown.txt', 'groq_html.txt']
+2026-12-15 19:39:04,295 - __main__ - INFO - Checking metadata file: scraped_content/scraped_metadata.json
+2026-12-15 19:39:04,304 - INFO - Executing extract_scraped_info...
+2026-12-15 19:39:04,305 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2026-12-15 19:39:04,305 - __main__ - INFO - Extracting information for identifier: deepinfra
+2026-12-15 19:39:04,305 - __main__ - INFO - Files in scraped_content: ['deepinfra_html.txt', 'fireworks_markdown.txt', 'cloudrift_markdown.txt', 'scraped_metadata.json', 'deepinfra_markdown.txt', 'fireworks_html.txt', 'cloudrift_html.txt', 'groq_markdown.txt', 'groq_html.txt']
+2026-12-15 19:39:04,305 - __main__ - INFO - Checking metadata file: scraped_content/scraped_metadata.json
+2026-12-15 19:39:10,454 - INFO - HTTP Request: POST https://claude.vocareum.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-15 19:39:16,574 - INFO - HTTP Request: POST https://claude.vocareum.com/v1/messages "HTTP/1.1 200 OK"
+2026-12-15 19:39:16,575 - INFO - Executing write_query...
+2026-12-15 19:39:16,628 - INFO - Executing write_query...
+2026-12-15 19:39:16,674 - INFO - Executing write_query...
+2026-12-15 19:39:16,716 - INFO - Stored 3 pricing plans
+**I couldn't find a CloudRift price for DeepSeek V3, so I can't compare the two.** DeepInfra's DeepSeek V3 pricing is listed.
+
+**CloudRift:** The scraped pricing page lists only two models, both Qwen3.8-27B variants at $0.15 input / $1.00 output per 1M tokens. The page's marketing copy mentions DeepSeek-V3 and DeepSeek 3.1, but no DeepSeek model appears in the pricing table. You'd need to check console.cloudrift.ai/inference or ask CloudRift directly.
+
+**DeepInfra (DeepSeek-V3, 160k context):**
+- Input: $0.32 per 1M tokens (no cached-input rate listed)
+- Output: $0.89 per 1M tokens
+
+For example, 10M input and 2M output tokens would cost about $5.00 on DeepInfra.
+
+DeepInfra also lists newer DeepSeek models that may be cheaper for the same workload. DeepSeek-V3.2 is $0.26 input / $0.38 output, and DeepSeek-V3.1 is $0.25 input / $0.95 output.
+
+The CloudRift data was scraped on 2026-12-15, so the page may not reflect current offerings.
+
+
+
+Query: 2026-12-15 19:39:16,716 - INFO - Executing read_query...
+
+Recently Stored Data:
+==================================================
+
+Pricing Plans:
+  • DeepInfra: DeepSeek-V3 - Input Token $0.32, Output Tokens $0.89
+  • DeepInfra: DeepSeek-V3.2 - Input Token $0.26, Output Tokens $0.38
+  • DeepInfra: DeepSeek-V3.1 - Input Token $0.25, Output Tokens $0.95
+==================================================
+
+Query: EXIT 0
