@@ -1,13 +1,12 @@
-/voc/work/claude_eng-3/cd15552-Claude-AI-Engineer-Evaluation-and-Observability/Build a Validated, Routed Insurance Policy Extraction Pipeline/04-hitl-routing/solution/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+C:\Users\maria.micaela.ninni\AppData\Local\Temp\claude\s\399461489023\scratchpad\s1\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-============================= test session starts ==============================
-platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /voc/work/claude_eng-3/cd15552-Claude-AI-Engineer-Evaluation-and-Observability/Build a Validated, Routed Insurance Policy Extraction Pipeline/04-hitl-routing/solution/.venv/bin/python
-cachedir: .pytest_cache
-rootdir: /voc/work/claude_eng-3/cd15552-Claude-AI-Engineer-Evaluation-and-Observability/Build a Validated, Routed Insurance Policy Extraction Pipeline/04-hitl-routing/solution
+============================= test session starts =============================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\maria.micaela.ninni\AppData\Local\Temp\claude\s\399461489023\scratchpad\s1\.venv\Scripts\python.exe
+rootdir: C:\Users\maria.micaela.ninni\AppData\Local\Temp\claude\s\399461489023\scratchpad\s1
 configfile: pyproject.toml
-plugins: asyncio-1.5.0, anyio-4.16.0
+plugins: anyio-4.16.0, asyncio-1.5.0
 asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
 collecting ... collected 48 items
 
@@ -24,7 +23,7 @@ tests/test_us01_retry.py::test_ac_01_03_consistency_failure_also_retries PASSED 
 tests/test_us01_retry.py::test_ac_01_04_missing_source_halts_immediately PASSED [ 22%]
 tests/test_us01_retry.py::test_ac_01_05_success_metadata_after_retry PASSED [ 25%]
 tests/test_us01_retry.py::test_ac_01_06_pattern_summary_counts_across_runs PASSED [ 27%]
-tests/test_us01_retry.py::test_live_extracts_well_formed_policy PASSED   [ 29%]
+tests/test_us01_retry.py::test_live_extracts_well_formed_policy SKIPPED  [ 29%]
 tests/test_us02_batch.py::test_ac_02_04_submission_frequency_meets_sla PASSED [ 31%]
 tests/test_us02_batch.py::test_ac_02_04_submission_frequency_raises_when_sla_below_batch_eta PASSED [ 33%]
 tests/test_us02_batch.py::test_ac_02_04_submission_frequency_clamps_to_minimum_one_per_day PASSED [ 35%]
@@ -36,7 +35,7 @@ tests/test_us02_batch.py::test_ac_02_05_format_failure_triggers_resubmission_wit
 tests/test_us02_batch.py::test_ac_02_05_missing_source_escalates_immediately_no_resubmission PASSED [ 47%]
 tests/test_us02_batch.py::test_ac_02_06_dry_run_sample_returns_success_rate_and_pattern_summary PASSED [ 50%]
 tests/test_us02_batch.py::test_ac_02_06_dry_run_sample_caps_at_input_size PASSED [ 52%]
-tests/test_us02_batch.py::test_live_dry_run_sample_against_real_api PASSED [ 54%]
+tests/test_us02_batch.py::test_live_dry_run_sample_against_real_api SKIPPED [ 54%]
 tests/test_us03_review.py::test_ac_03_01_reviewer_prompt_is_a_fresh_message_list PASSED [ 56%]
 tests/test_us03_review.py::test_ac_03_04_reviewer_prompt_has_no_extractor_artefacts PASSED [ 58%]
 tests/test_us03_review.py::test_ac_03_02_reviewer_returns_per_field_agreement_with_review_confidence PASSED [ 60%]
@@ -49,7 +48,7 @@ tests/test_us03_review.py::test_ac_03_06_endorsement_exclusion_contradiction_det
 tests/test_us03_review.py::test_ac_03_06_endorsement_exclusion_no_contradiction_passes PASSED [ 75%]
 tests/test_us03_review.py::test_ac_03_06_premium_vs_components_consistency PASSED [ 77%]
 tests/test_us03_review.py::test_ac_03_06_premium_components_check_skipped_when_components_absent PASSED [ 79%]
-tests/test_us03_review.py::test_live_reviewer_returns_per_field_judgement FAILED [ 81%]
+tests/test_us03_review.py::test_live_reviewer_returns_per_field_judgement SKIPPED [ 81%]
 tests/test_us04_routing.py::test_ac_04_02_all_clear_routes_to_auto_approve PASSED [ 83%]
 tests/test_us04_routing.py::test_ac_04_02_low_confidence_routes_to_human_review PASSED [ 85%]
 tests/test_us04_routing.py::test_ac_04_02_integration_failure_routes_to_human_review PASSED [ 87%]
@@ -60,176 +59,4 @@ tests/test_us04_routing.py::test_ac_04_04_calibration_report_is_sliced_by_policy
 tests/test_us04_routing.py::test_ac_04_04_calibration_report_handles_empty_input PASSED [ 97%]
 tests/test_us04_routing.py::test_ac_04_05_routing_decisions_written_to_json_file PASSED [100%]
 
-=================================== FAILURES ===================================
-________________ test_live_reviewer_returns_per_field_judgement ________________
-
-    @pytest.mark.skipif(
-        not os.environ.get("ANTHROPIC_API_KEY"),
-        reason="ANTHROPIC_API_KEY not set",
-    )
-    @pytest.mark.live
-    def test_live_reviewer_returns_per_field_judgement() -> None:
-        """End-to-end: real reviewer produces a structured per-field judgement.
-    
-        We do NOT assert "all agree" — the reviewer is a quality net, and real-world
-        extractions carry simplifications (e.g., coverage_limit collapsing multi-line
-        coverage into a single number). The reviewer correctly catching those is the
-        feature, not a bug.
-        """
-        from anthropic import Anthropic
-    
-        from policy_extractor.client import AnthropicMessagesClient
-    
-        client = AnthropicMessagesClient(Anthropic())
->       result = independent_review(
-            client=client,
-            source_document=load_policy_text("POL-2025-001"),
-            extracted_record={
-                "policy_id": "POL-2025-001",
-                "policy_type": "auto",
-                "premium_amount": 1847.62,
-                "deductible": 500.0,
-                "coverage_limit": 300000.0,
-                "endorsements": [
-                    {"name": "Rental Reimbursement Endorsement (AU-21)", "limit": None},
-                    {"name": "Roadside Assistance Coverage (AU-44)", "limit": None},
-                    {"name": "Additional Insured: Anywhere Auto Leasing LLC", "limit": None},
-                ],
-                "exclusions": [
-                    "Racing or speed contest activity",
-                    "Use of vehicle for ride-share / TNC purposes without endorsement",
-                    "Intentional acts by the insured",
-                ],
-            },
-        )
-
-tests/test_us03_review.py:302: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-policy_extractor/reviewer.py:132: in independent_review
-    response = client.create(
-policy_extractor/client.py:27: in create
-    result: Message = self._client.messages.create(**kwargs)
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-.venv/lib/python3.11/site-packages/anthropic/_utils/_utils.py:294: in wrapper
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-.venv/lib/python3.11/site-packages/anthropic/resources/messages/messages.py:1305: in create
-    return self._post(
-.venv/lib/python3.11/site-packages/anthropic/_base_client.py:1829: in post
-    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-.venv/lib/python3.11/site-packages/anthropic/_base_client.py:1352: in request
-    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <anthropic.Anthropic object at 0x7ea435f17950>
-cast_to = <class 'anthropic.types.message.Message'>
-options = FinalRequestOptions(method='post', url='/v1/messages', params={}, headers={'anthropic-user-profile-id': <anthropic.Omi... 1.0}}, 'required': ['field', 'agreement', 'review_confidence']}}}, 'required': ['field_reviews']}}]}, extra_json=None)
-stream = False
-stream_cls = anthropic.Stream[typing.Annotated[typing.Union[anthropic.types.raw_message_start_event.RawMessageStartEvent, anthropic...ntBlockDeltaEvent, anthropic.types.raw_content_block_stop_event.RawContentBlockStopEvent], UnionDiscriminator('type')]]
-call = None
-
-    def _request(
-        self,
-        cast_to: Type[ResponseT],
-        options: FinalRequestOptions,
-        *,
-        stream: bool = False,
-        stream_cls: type[_StreamT] | None = None,
-        call: APICall | None = None,
-    ) -> ResponseT | _StreamT:
-        cast_to = self._maybe_override_cast_to(cast_to, options)
-    
-        input_options = options
-        if input_options.idempotency_key is None and input_options.method.lower() != "get":
-            # ensure the idempotency key is reused between requests
-            input_options.idempotency_key = self._idempotency_key()
-    
-        # The prebuilt chain has no call to record its attempts on.
-        chain = self._middleware_chain if call is None or not self._middleware else self._build_middleware_chain(call)
-        max_retries = input_options.get_max_retries(self.max_retries)
-    
-        for retries_taken in range(max_retries + 1):
-            remaining_retries = max_retries - retries_taken
-    
-            try:
-                if chain is None:
-                    response, prepared = self._attempt_request(
-                        _keep_client_header_params(model_copy(input_options)),
-                        stream=stream,
-                        retries_taken=retries_taken,
-                        call=call,
-                    )
-                    if response.is_success:
-                        result = self._process_response(
-                            cast_to=cast_to,
-                            options=prepared,
-                            response=response,
-                            stream=stream,
-                            stream_cls=stream_cls,
-                            retries_taken=retries_taken,
-                        )
-                        if call is not None:
-                            call_result = call.result(options, response=response, data=result, cast_to=cast_to)
-                            self._finish_api_call_span(call.span, call_result)
-                        return result
-                else:
-                    request = APIRequest(
-                        options=model_copy(input_options),
-                        cast_to=cast_to,
-                        stream=stream,
-                        stream_cls=stream_cls,
-                        retries_taken=retries_taken,
-                    )
-                    self._add_client_headers(request)
-                    chain_result: Any = chain(request)
-                    response = chain_result.http_response if isinstance(chain_result, BaseAPIResponse) else chain_result
-                    if not isinstance(response, httpx2.Response) or response.is_success:
-                        value = self._finalize_middleware_result(chain_result, request)
-                        if call is not None:
-                            last_response = response if isinstance(response, httpx2.Response) else None
-                            call_result = call.result(options, response=last_response, data=value, cast_to=cast_to)
-                            self._finish_api_call_span(call.span, call_result)
-                        return cast(Union[ResponseT, _StreamT], value)
-            except Exception as err:
-                should_retry, failed_response = self._should_retry_exception(err)
-                if remaining_retries <= 0 or not should_retry:
-                    raise
-    
-                if failed_response is not None and not failed_response.is_closed:
-                    failed_response.close()
-    
-                self._sleep_for_retry(
-                    retries_taken=retries_taken,
-                    max_retries=max_retries,
-                    options=input_options,
-                    response=failed_response,
-                )
-                continue
-    
-            # the attempt produced an error-status response — possibly inspected,
-            # replaced or passed through by middleware
-            if remaining_retries > 0 and self._should_retry(response):
-                if not response.is_closed:
-                    response.close()
-                self._sleep_for_retry(
-                    retries_taken=retries_taken,
-                    max_retries=max_retries,
-                    options=input_options,
-                    response=response,
-                )
-                continue
-    
-            # If the response is streamed then we need to explicitly read the response
-            # to completion before attempting to access the response text.
-            if not response.is_closed:
-                response.read()
-    
->           raise self._make_status_error_from_response(response) from None
-E           anthropic.BadRequestError: 400 Model 'claude-sonnet-4-5-20250929' is not available for your organization. The model may not be configured or enabled. Please contact your administrator. (path: /v1/messages, type: invalid_request_error)
-
-.venv/lib/python3.11/site-packages/anthropic/_base_client.py:1457: BadRequestError
-=========================== short test summary info ============================
-FAILED tests/test_us03_review.py::test_live_reviewer_returns_per_field_judgement
-=================== 1 failed, 47 passed in 162.00s (0:02:42) ===================
+======================== 45 passed, 3 skipped in 2.36s ========================

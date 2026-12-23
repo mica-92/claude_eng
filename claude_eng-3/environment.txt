@@ -1,0 +1,19 @@
+Python 3.14.4
+OS: Windows 11 Enterprise (10.0.26200)
+
+Venv setup: no 'uv' binary available in this environment. Used stdlib venv instead:
+  python -m venv .venv
+  .venv/Scripts/python.exe -m pip install -e ".[dev]"
+
+IMPORTANT: the course repo and solution folders live under a deeply nested OneDrive
+path (over 240 characters before any source file name is added). Creating a venv or
+running pip directly in that location fails with WinError 206 (filename/path too long),
+because those tools use plain Win32 file APIs that enforce the 260-char MAX_PATH unless
+the system has Long Paths enabled. Workaround used: each solution folder (policy_extractor,
+mortgage_extractor, supply_chain_risk) was copied to a short-path scratch directory, the
+venv was created and all commands were run there, and only the resulting output files
+were copied back into this evidence pack. No source code was modified by this workaround.
+
+ANTHROPIC_API_KEY: not set in this environment. All live-API tests/commands were
+skipped or substituted with the project's documented no-API-access fallback (see
+01-policy-pipeline/pipeline-run.txt).
